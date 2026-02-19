@@ -1,0 +1,16 @@
+#\!/usr/bin/env bash
+# Example pre-commit hook: run linters before commit
+set -e
+
+echo "Running pre-commit checks..."
+
+# Python files
+if git diff --cached --name-only | grep -q "\.py$"; then
+  echo "  Checking Python files..."
+  git diff --cached --name-only --diff-filter=ACM | grep "\.py$" | xargs python3 -m py_compile 2>/dev/null || {
+    echo "  Python syntax error found. Fix before committing."
+    exit 1
+  }
+fi
+
+echo "All checks passed."
